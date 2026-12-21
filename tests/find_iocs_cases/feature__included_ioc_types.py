@@ -40,6 +40,7 @@ IOC_EXAMPLES = {
     "monero_addresses": [
         "496aKKdqF1xQSSEzw7wNrkZkDUsCD5cSmNCfVhVgEps52WERBcLDGzdF5UugmFoHMm9xRJdewvK2TFfAJNwEV25rTcVF5Vp"
     ],
+    "nano_addresses": ["nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"],
     "mac_addresses": ["AA-F2-C9-A6-B3-4F"],
     "socket_addresses": ["1.1.1.1:8080"],
     "user_agents": ["Mozilla/4.0 (compatible; MSIE 7.0b; Windows NT 5.1; .NET CLR 1.1.4322; InfoPath.1)"],

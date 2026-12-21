@@ -444,6 +444,11 @@ bitcoin_address = (
 
 monero_address = alphanum_word_start + Regex("4[0-9AB][1-9A-HJ-NP-Za-km-z]{93}") + alphanum_word_end
 
+# see https://docs.nano.org/integration-guides/the-basics/#account-public-address
+# nano_ (or the legacy xrb_), then 60 characters of Nano's base32 alphabet, which has no 0, 2, l or v.
+# The first character is 1 or 3 because the encoded public key starts with four zero bits.
+nano_address = alphanum_word_start + Regex("(?:nano|xrb)_[13][13-9a-km-uw-z]{59}") + alphanum_word_end
+
 # `xmpp_address` is defined in the domain/email/URL/XMPP grammar layer above
 # (see `_build_domain_layer`) so it tracks the `parse_unicode_iocs` label set.
 

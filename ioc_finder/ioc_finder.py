@@ -377,6 +377,11 @@ _SSDEEP_CANDIDATE_RE = re.compile(r"(?<![A-Za-z0-9])\d+:[A-Za-z0-9/+]{3,}:[A-Za-
 # alphabet excludes '0', 'I', 'O', 'l' (Base58).
 _MONERO_CANDIDATE_RE = re.compile(r"(?<![A-Za-z0-9])4[0-9AB][1-9A-HJ-NP-Za-km-z]{93}(?![A-Za-z0-9])")
 
+# Nano-address candidates: an exact mirror of the grammar's regex
+# `(?:nano|xrb)_[13][13-9a-km-uw-z]{59}` with alphanum boundaries. The body
+# alphabet is Nano's base32, which excludes '0', '2', 'l' and 'v'.
+_NANO_CANDIDATE_RE = re.compile(r"(?<![A-Za-z0-9])(?:nano|xrb)_[13][13-9a-km-uw-z]{59}(?![A-Za-z0-9])")
+
 # File-path candidates: the file_path grammar accepts either a Windows path
 # (drive letter + ':' + dotless body + '.' + 1–5 letter extension) or a Unix
 # path (starting '~' or '/', same body+extension shape, with a "//" not in
@@ -423,6 +428,7 @@ SUPPORTED_IOC_TYPES = [
     "mac_addresses",
     "md5s",
     "monero_addresses",
+    "nano_addresses",
     "registry_key_paths",
     "sha1s",
     "sha256s",
@@ -1052,6 +1058,11 @@ def parse_monero_addresses(text):
     return _scan_candidates(text, _MONERO_CANDIDATE_RE, ioc_grammars.monero_address)
 
 
+def parse_nano_addresses(text):
+    """."""
+    return _scan_candidates(text, _NANO_CANDIDATE_RE, ioc_grammars.nano_address)
+
+
 def parse_xmpp_addresses(text: str, *, parse_unicode_iocs: bool = False) -> list:
     """."""
     candidate_re = _XMPP_CANDIDATE_RE_UNICODE if parse_unicode_iocs else _XMPP_CANDIDATE_RE
@@ -1497,6 +1508,8 @@ def find_iocs(
         iocs["bitcoin_addresses"] = parse_bitcoin_addresses(text)
     if "monero_addresses" in included_ioc_types:
         iocs["monero_addresses"] = parse_monero_addresses(text)
+    if "nano_addresses" in included_ioc_types:
+        iocs["nano_addresses"] = parse_nano_addresses(text)
     if "mac_addresses" in included_ioc_types:
         iocs["mac_addresses"] = parse_mac_addresses(text)
     if "user_agents" in included_ioc_types:
