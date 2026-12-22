@@ -1,5 +1,6 @@
 import copy
 import functools
+import hashlib
 import re
 from types import SimpleNamespace
 
@@ -443,6 +444,27 @@ bitcoin_address = (
 )
 
 monero_address = alphanum_word_start + Regex("4[0-9AB][1-9A-HJ-NP-Za-km-z]{93}") + alphanum_word_end
+
+# see https://docs.nano.org/integration-guides/the-basics/#account-public-address
+# nano_ (or the legacy xrb_), then 60 characters of Nano's base32 alphabet, which has no 0, 2, l or v.
+# The first character is 1 or 3 because the encoded public key starts with four zero bits.
+# The 300 bits are 4 padding bits + the 256-bit public key + a 40-bit checksum (blake2b-40 of the key,
+# bytes reversed), so the checksum is verified and a near-miss string is not reported.
+_NANO_ALPHABET = "13456789abcdefghijkmnopqrstuwxyz"
+
+
+def _nano_checksum_ok(address: str) -> bool:
+    bits = "".join(format(_NANO_ALPHABET.index(char), "05b") for char in address.split("_", 1)[1])
+    public_key = int(bits[4:260], 2).to_bytes(32, "big")
+    checksum = int(bits[260:], 2).to_bytes(5, "big")
+    return hashlib.blake2b(public_key, digest_size=5).digest()[::-1] == checksum
+
+
+nano_address = (
+    alphanum_word_start
+    + Regex("(?:nano|xrb)_[13][13-9a-km-uw-z]{59}").add_condition(lambda tokens: _nano_checksum_ok(tokens[0]))
+    + alphanum_word_end
+)
 
 # `xmpp_address` is defined in the domain/email/URL/XMPP grammar layer above
 # (see `_build_domain_layer`) so it tracks the `parse_unicode_iocs` label set.

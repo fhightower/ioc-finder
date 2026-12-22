@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Nano (XNO) addresses (`nano_addresses`): `nano_` or the legacy `xrb_` prefix followed by 60 characters of Nano's base32 alphabet, with the blake2b checksum verified so a near-miss string is not reported. Like `bitcoin_addresses` and `monero_addresses`, the type is opt-in (not in `DEFAULT_IOC_TYPES`).
+
 ### Fixed
 
 - Scheme-less URLs with an explicit port (`example.com:8080/admin`) or an IPv4 host (`1.2.3.4/gate.php`) are now found. The `scheme_less_url` grammar already accepted both, but the `_URL_MARKER_RE` candidate prefilter only recognized `://` and `.tld/` markers, so these spans were never handed to the grammar ([#406](https://github.com/fhightower/ioc-finder/pull/406)).

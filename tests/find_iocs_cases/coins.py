@@ -78,4 +78,15 @@ COIN_DATA = [
         {},
         id="monero_2",
     ),
+    param(
+        "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3 xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",
+        {
+            "nano_addresses": [
+                "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+                "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",
+            ]
+        },
+        {"included_ioc_types": ["nano_addresses"]},
+        id="nano_1",
+    ),
 ]

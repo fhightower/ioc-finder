@@ -706,6 +706,40 @@ def test_monero_addresses():
     )
 
 
+def test_nano_addresses():
+    # The genesis account, the burn address and a legacy xrb_ address.
+    s = (
+        "pay nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3, "
+        "burn nano_1111111111111111111111111111111111111111111111111111hifc8npp. "
+        "old: xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est"
+    )
+    result = find_iocs(s, included_ioc_types=["nano_addresses"])
+    assert sorted(result["nano_addresses"]) == [
+        "nano_1111111111111111111111111111111111111111111111111111hifc8npp",
+        "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+        "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",
+    ]
+
+
+def test_nano_addresses_rejects_malformed():
+    s = " ".join(
+        [
+            # first character must be 1 or 3
+            "nano_5t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+            # '0' and 'v' are not in Nano's alphabet
+            "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuoh0v",
+            # one character too long, and glued to a word
+            "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr33",
+            "xnano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+            # right shape, but the last character is changed, so the blake2b checksum does not match
+            "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr1",
+            "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9esa",
+        ]
+    )
+    result = find_iocs(s, included_ioc_types=["nano_addresses"])
+    assert result["nano_addresses"] == []
+
+
 def test_included_ioc_types_none_uses_defaults():
     result = find_iocs("example.com", included_ioc_types=None)
     assert "domains" in result

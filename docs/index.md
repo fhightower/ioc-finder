@@ -62,6 +62,7 @@ The code above uses [Pyodide](https://pyodide.org/en/stable/index.html) to provi
     - IP address (IPv4 and IPv6)
     - MAC addresses (*beta*)
     - Monero (crypto-currency) addresses
+    - Nano (XNO, crypto-currency) addresses
     - Registry key paths (e.g. `"HKEY_LOCAL_MACHINE\Software\Microsoft\Windows`)
     - SSDeep hashes (*beta*)
     - URLs (URLs with and without schemes)
