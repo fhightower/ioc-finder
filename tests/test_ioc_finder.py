@@ -731,6 +731,9 @@ def test_nano_addresses_rejects_malformed():
             # one character too long, and glued to a word
             "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr33",
             "xnano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3",
+            # right shape, but the last character is changed, so the blake2b checksum does not match
+            "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr1",
+            "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9esa",
         ]
     )
     result = find_iocs(s, included_ioc_types=["nano_addresses"])

@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- Nano (XNO) addresses (`nano_addresses`): `nano_` or the legacy `xrb_` prefix followed by 60 characters of Nano's base32 alphabet. Like `bitcoin_addresses` and `monero_addresses`, the type is opt-in (not in `DEFAULT_IOC_TYPES`).
+- Nano (XNO) addresses (`nano_addresses`): `nano_` or the legacy `xrb_` prefix followed by 60 characters of Nano's base32 alphabet, with the blake2b checksum verified so a near-miss string is not reported. Like `bitcoin_addresses` and `monero_addresses`, the type is opt-in (not in `DEFAULT_IOC_TYPES`).
 
 ### Fixed
 
